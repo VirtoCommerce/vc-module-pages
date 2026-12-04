@@ -7,7 +7,7 @@ import StorePagesWidget from "./widgets/StorePagesWidget.vue";
 // The AngularJS module's "Virto Pages" widget on the store blade ("storeDetail")
 registerExternalWidget({
   id: "VirtoPagesStore",
-  title: "Virto Pages",
+  title: "VIRTO_PAGES.WIDGETS.STORE",
   component: markRaw(StorePagesWidget),
   targetBlades: ["StoreDetails"],
   // not on a store that isn't saved yet
