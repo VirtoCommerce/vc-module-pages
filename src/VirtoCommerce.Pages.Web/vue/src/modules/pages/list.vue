@@ -48,9 +48,7 @@
         sortable
       >
         <template #body="{ data: page }">
-          <div class="tw-inline-flex">
-            <VcStatus :variant="statusVariant(page.status)">{{ statusLabel(page.status) }}</VcStatus>
-          </div>
+          <VcStatus :variant="statusVariant(page.status)">{{ statusLabel(page.status) }}</VcStatus>
         </template>
       </VcColumn>
       <VcColumn
@@ -94,8 +92,8 @@ import {
   useDataTablePagination,
   useDataTableSort,
   useFunctions,
-  type GlobalFilterConfig,
   type IBladeToolbar,
+  type SearchBarField,
 } from "@vc-shell/framework";
 import { VcBlade, VcColumn, VcDataTable, VcStatus } from "@vc-shell/framework/ui";
 import { computed, onMounted, ref, watch } from "vue";
@@ -140,18 +138,14 @@ function statusVariant(status?: string) {
 // returns the store's default-language and all-language pages, and a signed-in admin always gets both
 // visibilities, so neither is a filter here.
 const filters = ref<{ status?: PageDocumentStatus; withinDates?: boolean }>({});
-// the search bar takes toggle fields, which vc-shell 2.13 does not yet type in GlobalFilterConfig
-const globalFilters = computed(
-  () =>
-    [
-      {
-        id: "status",
-        label: t("VIRTO_PAGES.FIELDS.STATUS"),
-        filter: { options: statuses.map((s) => ({ value: s, label: statusLabel(s) })) },
-      },
-      { id: "withinDates", label: t("VIRTO_PAGES.WITHIN_DATES"), filter: { toggle: true } },
-    ] as unknown as GlobalFilterConfig[],
-);
+const globalFilters = computed<SearchBarField[]>(() => [
+  {
+    id: "status",
+    label: t("VIRTO_PAGES.FIELDS.STATUS"),
+    filter: { options: statuses.map((s) => ({ value: s, label: statusLabel(s) })) },
+  },
+  { id: "withinDates", label: t("VIRTO_PAGES.WITHIN_DATES"), filter: { toggle: true } },
+]);
 
 function onFilter(event: { filters: Record<string, unknown> }) {
   filters.value = {
